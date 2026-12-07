@@ -570,13 +570,39 @@ ul {
 }
 
 .portfolio-grid {
-  /* Bootstrap's .row and g-4 classes control the portfolio layout and gutters. */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+
+.portfolio-grid > * {
+  width: auto;
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.portfolio-grid > .filters {
+  grid-column: 1 / -1;
 }
 
 .project-card {
   padding: 14px;
   position: relative;
   overflow: hidden;
+}
+
+@media (max-width: 991.98px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card a {
@@ -1243,7 +1269,7 @@ ul {
 /* Mobile Adjustment */
 @media (max-width: 576px) {
     .call {
-        right: 18px;
+        right: 25px;
         bottom: 88px;
         width: 50px;
         height: 50px;
